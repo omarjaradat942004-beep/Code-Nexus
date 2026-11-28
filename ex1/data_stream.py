@@ -146,7 +146,8 @@ class DataStream:
                     index2.ingest(index)
                     self.clean = True
             if (not self.clean):
-                print("Error")
+                print(f"DataStream error - Can’t"
+                      f"process element in stream: {index}")
 
         if (len(self.processors_list) == 0):
             print("No processor found, no data")
