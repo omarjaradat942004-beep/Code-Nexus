@@ -42,7 +42,7 @@ class NumericProcessor(DataProcessor):
 
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: float | int | list[int | float]) -> None:
         if not self.validate(data):
             raise ValueError()
 
@@ -72,7 +72,7 @@ class TextProcessor(DataProcessor):
 
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: str | list[str]) -> None:
         if not self.validate(data):
             raise ValueError()
 
@@ -113,7 +113,7 @@ class LogProcessor(DataProcessor):
 
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if not self.validate(data):
             raise ValueError()
 
@@ -206,9 +206,12 @@ class JSON:
 
 if __name__ == "__main__":
     d3 = DataStream()
-    d3.register_processor(NumericProcessor())
-    d3.register_processor(TextProcessor())
-    d3.register_processor(LogProcessor())
+    Numeric = NumericProcessor()
+    Text = TextProcessor()
+    Log = LogProcessor()
+    d3.register_processor(Numeric)
+    d3.register_processor(Text)
+    d3.register_processor(Log)
 
     d3.process_stream([
         [1, 2, 3, 4],
