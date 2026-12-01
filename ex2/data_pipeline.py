@@ -95,6 +95,8 @@ class LogProcessor(DataProcessor):
             for keys, values in data.items():
                 if not isinstance(keys, str) or not isinstance(values, str):
                     return False
+            if ("log_level" not in data or "log_message" not in data):
+                return False
             return True
 
         elif isinstance(data, list):
@@ -118,15 +120,13 @@ class LogProcessor(DataProcessor):
             raise ValueError()
 
         if isinstance(data, dict):
-            self.storage.append(f"{data['log_level']}: {data['log_message']}")
+            self.storage.append(str(data))
             self.total_count += 1
             self.remaining += 1
 
         elif isinstance(data, list):
             for index in data:
-                self.storage.append(
-                    f"{index['log_level']}: {index['log_message']}"
-                )
+                self.storage.append(str(index))
                 self.total_count += 1
                 self.remaining += 1
 
