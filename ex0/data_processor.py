@@ -39,7 +39,7 @@ class NumericProcessor(DataProcessor):
 
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: float | int | list[int | float]) -> None:
         if not self.validate(data):
             raise ValueError()
 
@@ -65,7 +65,7 @@ class TextProcessor(DataProcessor):
 
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: str | list[str]) -> None:
         if not self.validate(data):
             raise ValueError()
 
@@ -102,7 +102,7 @@ class LogProcessor(DataProcessor):
 
         return False
 
-    def ingest(self, data: Any) -> None:
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
         if not self.validate(data):
             raise ValueError()
 
@@ -112,3 +112,68 @@ class LogProcessor(DataProcessor):
         elif isinstance(data, list):
             for index in data:
                 self.storage.append(str(index))
+
+
+if __name__ == "__main__":
+
+    numeric = NumericProcessor()
+    text = TextProcessor()
+    log = LogProcessor()
+
+    print("=== NumericProcessor Validation ===")
+    print(numeric.validate(10))
+    print(numeric.validate(3.14))
+    print(numeric.validate([1, 2, 3.5]))
+    print(numeric.validate(True))
+    print(numeric.validate(["hello", 10]))
+
+    print("\n=== TextProcessor Validation ===")
+    print(text.validate("Hello World"))
+    print(text.validate(["Hello", "Python"]))
+    print(text.validate(123))
+    print(text.validate(["Hello", 123]))
+
+    print("\n=== LogProcessor Validation ===")
+    print(log.validate({"level": "INFO", "message": "Started"}))
+
+    print(log.validate([
+        {"level": "INFO"},
+        {"level": "ERROR"}
+    ]))
+    print(log.validate({"level": 123}))
+    print(log.validate(["invalid"]))
+
+    print("\n=== Invalid Ingestion Tests ===")
+
+    try:
+        numeric.ingest("not a number")
+    except ValueError:
+        print("NumericProcessor raised ValueError")
+
+    print("\n=== Ingesting Data ===")
+
+    numeric.ingest(10)
+    numeric.ingest(20.5)
+    numeric.ingest([30, 40, 50])
+
+    text.ingest("Hello")
+    text.ingest("Python")
+    text.ingest(["Object-Oriented", "Programming"])
+
+    log.ingest({"level": "INFO", "message": "Application started"})
+    log.ingest([
+        {"level": "WARNING", "message": "Low memory"},
+        {"level": "ERROR", "message": "File not found"}
+    ])
+
+    print("\n=== NumericProcessor Output ===")
+    while numeric.storage:
+        print(numeric.output())
+
+    print("\n=== TextProcessor Output ===")
+    while text.storage:
+        print(text.output())
+
+    print("\n=== LogProcessor Output ===")
+    while log.storage:
+        print(log.output())

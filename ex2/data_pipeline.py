@@ -180,7 +180,7 @@ class DataStream:
 class ExportPlugin(Protocol):
 
     def process_output(self, data: list[tuple[int, str]]) -> None:
-        pass
+        ...
 
 
 class CSV:
